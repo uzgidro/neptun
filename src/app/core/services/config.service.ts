@@ -23,7 +23,7 @@ export class ConfigService {
                 environment: 'development'
             },
             api: {
-                baseUrl: 'https://prime.speedwagon.uz',
+                baseUrl: '/api',
                 timeout: 30000,
                 retryAttempts: 3
             },
