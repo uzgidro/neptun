@@ -12,13 +12,9 @@ RUN npm run build
 # Stage 2: Serve with nginx-unprivileged (runs as non-root)
 FROM nginxinc/nginx-unprivileged:alpine
 
-# Fix vulnerabilities:
-# - OpenSSL (CVE-2025-15467, CVE-2025-69419, CVE-2025-69421)
-# - libexpat (CVE-2026-24515)
-# - libpng (CVE-2026-25646)
-# - zlib (CVE-2026-22184)
+# Pick up security fixes released after the base image was built.
 USER root
-RUN apk upgrade --no-cache libcrypto3 libssl3 libexpat libpng zlib
+RUN apk upgrade --no-cache
 USER nginx
 
 COPY nginx.conf /etc/nginx/nginx.conf
